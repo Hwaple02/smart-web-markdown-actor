@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output of the Smart Web Markdown Extractor",
+  "description": "One dataset item per requested URL with clean Markdown, structured metadata, absolute links, HTTP status, and extraction timestamp.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Extracted Webpages",
+      "description": "Default dataset with one record per URL: markdown, metadata, links, statusCode, extractedAt.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
