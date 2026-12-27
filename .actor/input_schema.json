@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "title": "Smart Web Markdown Extractor",
+  "description": "Turn webpages into clean, LLM-ready Markdown with structured metadata and absolute links. Add one or more public URLs and run the Actor.",
+  "type": "object",
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "Webpages to extract. Each item is an object with a 'url' (and optional custom 'headers'). Accepts http:// and https:// URLs.",
+      "editor": "requestListSources",
+      "prefill": [
+        {
+          "url": "https://example.com"
+        }
+      ],
+      "default": [
+        {
+          "url": "https://example.com"
+        }
+      ]
+    },
+    "urls": {
+      "title": "URLs",
+      "type": "array",
+      "description": "Alternative plain list of URLs (one per line). Merged with Start URLs and deduplicated.",
+      "editor": "stringList",
+      "default": []
+    },
+    "includeLinks": {
+      "title": "Include links",
+      "type": "boolean",
+      "description": "Extract an array of absolute links (text + URL) from the cleaned main content.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeMetadata": {
+      "title": "Include metadata",
+      "type": "boolean",
+      "description": "Extract title, description, author, published date, language, and Open Graph image.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxChars": {
+      "title": "Max characters per page",
+      "type": "integer",
+      "description": "Maximum length of the Markdown output per page. Longer pages are truncated.",
+      "editor": "number",
+      "default": 20000,
+      "minimum": 100,
+      "maximum": 500000
+    },
+    "timeoutSeconds": {
+      "title": "Timeout per URL (seconds)",
+      "type": "integer",
+      "description": "Maximum time to wait for each webpage request before recording a timeout error.",
+      "editor": "number",
+      "default": 30,
+      "minimum": 5,
+      "maximum": 120
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,20 @@
+{
+  "actorSpecification": 1,
+  "name": "smart-web-markdown-actor",
+  "title": "Smart Web Markdown Extractor",
+  "description": "Convert webpages into clean, LLM-ready Markdown with structured metadata and absolute links. Lightweight, zero-CAPTCHA, no headless browser, and cheap to run.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "defaultMemoryMbytes": 256,
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024
+}

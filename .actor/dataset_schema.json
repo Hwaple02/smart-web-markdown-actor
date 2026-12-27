@@ -1,0 +1,169 @@
+{
+  "actorSpecification": 1,
+  "title": "Extracted Webpages",
+  "description": "One dataset item per requested URL: clean Markdown, metadata, absolute links, HTTP status, and extraction timestamp.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "The original URL requested."
+      },
+      "finalUrl": {
+        "type": "string",
+        "title": "Final URL",
+        "description": "The URL after redirects."
+      },
+      "title": {
+        "type": ["string", "null"],
+        "title": "Title",
+        "description": "Page title from Open Graph, Twitter card, <title>, JSON-LD, or first H1."
+      },
+      "description": {
+        "type": ["string", "null"],
+        "title": "Description",
+        "description": "Meta description or Open Graph description."
+      },
+      "author": {
+        "type": ["string", "null"],
+        "title": "Author",
+        "description": "Author from meta tags or JSON-LD."
+      },
+      "publishedDate": {
+        "type": ["string", "null"],
+        "title": "Published Date",
+        "description": "Publication date from meta tags, JSON-LD, or a <time> element."
+      },
+      "language": {
+        "type": ["string", "null"],
+        "title": "Language",
+        "description": "Page language from <html lang> or a meta tag."
+      },
+      "ogImage": {
+        "type": ["string", "null"],
+        "title": "OG Image",
+        "description": "Absolute URL of the Open Graph / Twitter / JSON-LD representative image."
+      },
+      "markdown": {
+        "type": "string",
+        "title": "Markdown",
+        "description": "Clean, LLM-ready Markdown extracted from the main content, truncated to maxChars."
+      },
+      "wordCount": {
+        "type": "integer",
+        "title": "Word Count",
+        "description": "Word count of the returned Markdown."
+      },
+      "links": {
+        "type": "array",
+        "title": "Links",
+        "description": "Absolute links found in the cleaned main content. Present when includeLinks is true.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "Anchor text."
+            },
+            "url": {
+              "type": "string",
+              "description": "Absolute link URL."
+            }
+          }
+        }
+      },
+      "statusCode": {
+        "type": ["integer", "null"],
+        "title": "HTTP Status",
+        "description": "HTTP status code (null when the request failed before a response)."
+      },
+      "extractedAt": {
+        "type": "string",
+        "title": "Extracted At",
+        "description": "ISO 8601 UTC timestamp of the extraction."
+      },
+      "error": {
+        "type": ["string", "null"],
+        "title": "Error",
+        "description": "Error message present only when this URL could not be extracted."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "description",
+          "language",
+          "wordCount",
+          "statusCode",
+          "extractedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "description": {
+            "label": "Description",
+            "format": "text"
+          },
+          "language": {
+            "label": "Language",
+            "format": "text"
+          },
+          "wordCount": {
+            "label": "Words",
+            "format": "number"
+          },
+          "statusCode": {
+            "label": "Status",
+            "format": "number"
+          },
+          "extractedAt": {
+            "label": "Extracted At",
+            "format": "text"
+          }
+        }
+      }
+    },
+    "content": {
+      "title": "Markdown Content",
+      "transformation": {
+        "fields": [
+          "url",
+          "title",
+          "markdown"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": {
+            "label": "URL",
+            "format": "text"
+          },
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "markdown": {
+            "label": "Markdown",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

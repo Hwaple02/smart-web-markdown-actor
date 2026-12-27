@@ -1,0 +1,12 @@
+{
+  "startUrls": [
+    {
+      "url": "https://example.com"
+    }
+  ],
+  "urls": [],
+  "includeLinks": true,
+  "includeMetadata": true,
+  "maxChars": 20000,
+  "timeoutSeconds": 30
+}
